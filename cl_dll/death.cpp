@@ -162,6 +162,8 @@ int CHudDeathNotice :: Draw( float flTime )
 }
 
 // This message handler may be better off elsewhere
+extern void ESP_OnKill( int killer, int victim, int headshot );
+
 int CHudDeathNotice :: MsgFunc_DeathMsg( const char *pszName, int iSize, void *pbuf )
 {
 	m_iFlags |= HUD_DRAW;
@@ -171,6 +173,7 @@ int CHudDeathNotice :: MsgFunc_DeathMsg( const char *pszName, int iSize, void *p
 	int killer = reader.ReadByte();
 	int victim = reader.ReadByte();
 	int headshot = reader.ReadByte();
+	ESP_OnKill( killer, victim, headshot );
 
 	char killedwith[32];
 	strlcpy( killedwith, "d_", sizeof( killedwith ) );

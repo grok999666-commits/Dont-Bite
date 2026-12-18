@@ -358,6 +358,25 @@ protected:
 };
 
 
+//
+//-----------------------------------------------------
+//
+// ESP + aim (cheat features, work only with sv_cheats 1)
+//
+class CHudESP : public CHudBase
+{
+public:
+	int Init( void );
+	int VidInit( void );
+	int Draw( float flTime );
+	void DoAim( void );
+private:
+	cvar_t *m_pCvar;
+	cvar_t *m_pAim;
+	cvar_t *m_pAimFov;
+	cvar_t *m_pAimSmooth;
+};
+
 class CHudScoreboard: public CHudBase
 {
 	friend class CHudSpectatorGui;
@@ -1091,6 +1110,7 @@ public:
 	CHudRadar       m_Radar;
 	CHudSpectatorGui m_SpectatorGui;
 	CHudScenario	m_Scenario;
+	CHudESP         m_ESP;
 
 	// user messages
 	CHudMsgFunc(Damage);

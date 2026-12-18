@@ -64,6 +64,14 @@ void EV_CreateSmoke(event_args_s *args)
 						te->entity.curstate.renderamt = 255.0f - (currenttime - te->entity.curstate.fuser3) * te->entity.baseline.renderamt ;
 						if( te->entity.curstate.renderamt < 0 ) te->entity.curstate.renderamt = 0;
 					}
+					// anti-smoke (только при sv_cheats 1): 1 = полупрозрачный, 2 = невидимый
+					int asmode = (int)gEngfuncs.pfnGetCvarFloat( "ch_antismoke" );
+					if( asmode > 0 && gEngfuncs.pfnGetCvarFloat( "sv_cheats" ) != 0.0f )
+					{
+						float lim = asmode >= 2 ? 0.0f : gEngfuncs.pfnGetCvarFloat( "ch_antismoke_alpha" );
+						if( te->entity.curstate.renderamt > lim )
+							te->entity.curstate.renderamt = lim;
+					}
 					EV_CS16Client_KillEveryRound( te, frametime, currenttime );
 				};
 

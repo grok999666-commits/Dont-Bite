@@ -10,7 +10,7 @@ android {
 	compileSdk = 36
 
 	defaultConfig {
-		applicationId = "su.xash.cs16client"
+		applicationId = "su.xash.dontbite"
 		versionName = "1.35-" + getGitHash()
 		versionCode = getBuildNum()
 		minSdk = 21
@@ -90,7 +90,7 @@ android {
 	productFlavors {
 		create("googlePlay") {
 			dimension = "version"
-			applicationId = "in.celest.xash3d.cs16client"
+			applicationId = "su.xash.dontbite.gp"
 			buildConfigField("Boolean", "IS_GOOGLE_PLAY_BUILD", "true")
 		}
 

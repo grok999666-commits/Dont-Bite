@@ -391,6 +391,26 @@ void CAM_ToFirstPerson(void)
 	gEngfuncs.Cvar_SetValue( "cam_command", 0 );
 }
 
+// cheat (hud/esp.cpp, only with sv_cheats 1): third person view in games with bots (stock command is blocked when maxclients > 1)
+void ESP_SetThirdPerson( int on )
+{
+	vec3_t viewangles;
+
+	if( on )
+	{
+		if( !cam_thirdperson )
+		{
+			gEngfuncs.GetViewAngles( (float *)viewangles );
+			cam_thirdperson = 1;
+			cam_ofs[ YAW ] = viewangles[ YAW ];
+			cam_ofs[ PITCH ] = viewangles[ PITCH ];
+			cam_ofs[ 2 ] = CAM_MIN_DIST;
+		}
+	}
+	else
+		cam_thirdperson = 0;
+}
+
 void CAM_ToggleSnapto( void )
 { 
 	gEngfuncs.Cvar_SetValue( "cam_snapto", cam_snapto->value ? 0.0 : 1.0 );

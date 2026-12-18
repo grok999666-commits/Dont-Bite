@@ -819,6 +819,9 @@ bool WeaponHasAttachments(entity_state_t *pplayer)
 	return (modelheader->numattachments != 0);
 }
 
+// cheat: bone and hitbox positions (hud/esp.cpp)
+void ESP_StoreBones(int idx, studiohdr_t *hdr, float (*bt)[3][4]);
+
 int CGameStudioModelRenderer::_StudioDrawPlayer(int flags, entity_state_t *pplayer)
 {
 	m_pCurrentEntity = IEngineStudio.GetCurrentEntity();
@@ -938,6 +941,8 @@ int CGameStudioModelRenderer::_StudioDrawPlayer(int flags, entity_state_t *pplay
 
 	StudioSetupBones();
 	StudioSaveBones();
+
+	ESP_StoreBones(pplayer->number, m_pStudioHeader, (*m_pbonetransform));
 
 	m_pPlayerInfo->renderframe = m_nFrameCount;
 	m_pPlayerInfo = NULL;

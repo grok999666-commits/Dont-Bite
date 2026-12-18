@@ -365,8 +365,13 @@ HUD_Key_Event
 Return 1 to allow engine to process the key, otherwise, act on it as needed
 ============
 */
+extern int ESP_KeyEvent( int down, int key, const char *binding );
+
 int DLLEXPORT HUD_Key_Event( int down, int keynum, const char *pszCurrentBinding )
 {
+	if( !ESP_KeyEvent( down, keynum, pszCurrentBinding ) )
+		return 0;
+
 	if( g_pMenu )
 		g_pMenu->Key( keynum, down );
 
@@ -646,6 +651,8 @@ if active == 1 then we are 1) not playing back demos ( where our commands are ig
 2 ) we have finished signing on to server
 ================
 */
+extern void ESP_CreateMove( struct usercmd_s *cmd );
+
 void DLLEXPORT CL_CreateMove ( float frametime, struct usercmd_s *cmd, int active )
 {	
 	float spd;
@@ -762,6 +769,7 @@ void DLLEXPORT CL_CreateMove ( float frametime, struct usercmd_s *cmd, int activ
 		VectorCopy( viewangles, oldangles );
 	}
 
+	ESP_CreateMove( cmd );
 }
 
 /*

@@ -26,7 +26,7 @@
 		<activity
 			android:name=".CZeroActivity"
 			android:icon="@mipmap/ic_launcher_cz"
-			android:label="CSCZClient"
+			android:label="dont-bite CZ"
 			android:roundIcon="@mipmap/ic_launcher_cz"
 			android:exported="true">
 			<intent-filter>

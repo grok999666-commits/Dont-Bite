@@ -84,3 +84,8 @@ cmake --install build --prefix <path-to-your-installation>
 cd android
 ./gradlew assembleRelease
 ```
+
+
+## Dont-Bite: offline training build
+
+All additional features in this build (ESP, aim assist, triggerbot, movement helpers, auto buy, menu) are intended **only for offline play and training against bots**. They are gated behind `sv_cheats 1` and are not meant for online or multiplayer servers. Do not use them online.

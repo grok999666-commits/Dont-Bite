@@ -60,6 +60,7 @@ extern cvar_t	*cl_vsmoothing;
 #define	CAM_MODE_RELAX		1
 #define CAM_MODE_FOCUS		2
 
+extern float g_EspPunch[3];
 vec3_t v_origin, v_angles, v_cl_angles, v_sim_org, v_lastAngles, ev_punchangle;
 Vector dead_viewangles( 0, 0, 0 ); // fake viewangles, for fixing
 float  v_frametime, v_lastDistance;
@@ -906,6 +907,10 @@ void V_CalcNormalRefdef ( struct ref_params_s *pparams )
 
 	// Add in the punchangle, if any
 	pparams->viewangles = pparams->viewangles + pparams->punchangle;
+
+	g_EspPunch[0] = pparams->punchangle[0];
+	g_EspPunch[1] = pparams->punchangle[1];
+	g_EspPunch[2] = pparams->punchangle[2];
 
 #if 0
 	// Include client side punch, too

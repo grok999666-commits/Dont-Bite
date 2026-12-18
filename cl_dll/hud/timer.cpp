@@ -118,12 +118,15 @@ int CHudTimer::Draw( float fTime )
 	return 1;
 }
 
+extern void ESP_OnRoundStart();
+
 int CHudTimer::MsgFunc_RoundTime(const char *pszName, int iSize, void *pbuf)
 {
 	BufferReader reader( pszName, pbuf, iSize );
 	m_iTime = reader.ReadShort();
 	m_fStartTime = gHUD.m_flTime;
 	m_iFlags = HUD_DRAW;
+	ESP_OnRoundStart();
 	return 1;
 }
 

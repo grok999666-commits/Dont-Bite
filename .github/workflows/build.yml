@@ -1,5 +1,5 @@
 name: Build and Deploy
-on: [ push, pull_request ]
+on: [ push, pull_request, workflow_dispatch ]
 
 concurrency:
   group: continuous
@@ -203,6 +203,7 @@ jobs:
           path: build/*.tar.gz
   macos:
     name: macOS
+    continue-on-error: true # brew иногда не может скачать зависимости с ftp.gnu.org; не должно ломать весь запуск
     strategy:
       matrix:
         os: [ 'macos-15-intel', 'macos-latest' ]
@@ -223,7 +224,11 @@ jobs:
       - name: Fetch YaPB history
         run: git -C 3rdparty/yapb fetch --unshallow origin
       - name: Install dependencies
-        run: brew install cmake ninja fontconfig ccache
+        run: |
+          for i in 1 2 3; do
+            brew install cmake ninja fontconfig ccache && break
+            echo "brew install failed (attempt $i), retrying..."; sleep 30
+          done
       - name: Setup compilation cache
         uses: hendrikmuhs/ccache-action@v1.2.24
         with:

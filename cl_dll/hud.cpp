@@ -427,6 +427,8 @@ void CHud :: Init( void )
 
 	GetClientVoice()->Init( &g_VoiceStatusHelper );
 
+	m_ESP.Init();
+
 
 
 	//ServersInit();
